@@ -1,0 +1,22 @@
+name: Windows verification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          architecture: x64
+      - name: Run regression tests
+        run: python -B -m unittest discover -s tests -v
+      - name: Build and smoke-test the portable ZIP
+        run: python -B build_release.py
